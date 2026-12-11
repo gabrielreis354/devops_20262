@@ -14,3 +14,7 @@ npm ci && npm run lint && npm test   # qualidade
 npm start                            # porta 3001
 docker build -t technova-notifications:local .
 ```
+
+## Pipeline
+
+CI: `.github/workflows/notifications-ci.yml` (lint → test → build e push no Amazon ECR). CD: `notifications-cd.yml`.
