@@ -1,0 +1,7 @@
+# Evidência — CI no GitHub Actions publicando no Amazon ECR (10/12/2026)
+Run: https://github.com/gabrielreis354/devops_20262/actions/runs/48686497441 (branch develop, commit 541d970, evento push)
+Jobs: Lint = success | Test = success | Build & Push Docker Image (Amazon ECR) = success
+ECR us-east-1, repositório technova-notifications (imagem publicada pelo job de build):
+  tag, bytes, enviada em: sha-541d970	45679323	2026-12-10T22:01:23.962000-03:00
+Após o teste o repositório ECR foi apagado (custo zero): ver conferência abaixo.
+Conferência pós-limpeza: repositórios ECR = 0, EC2 ativas = 0, Security Groups technova = 0
