@@ -1,0 +1,94 @@
+openapi: 3.0.0
+info:
+  title: DevOps Guardian — Action Groups
+  version: 1.0.0
+  description: Endpoints (Lambdas) que o agente Bedrock pode invocar.
+paths:
+  /analyze-pr:
+    post:
+      operationId: analyzePr
+      summary: Analisa o diff de um Pull Request
+      description: Procura credenciais hardcoded, CIDR aberto, problemas de Dockerfile e título fora de conventional commits.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                prNumber: { type: string, description: Número do PR }
+                repoName: { type: string, description: "owner/repo" }
+                diff: { type: string, description: Diff do PR (truncado em 50 KB) }
+                prTitle: { type: string, description: Título do PR }
+              required: [diff]
+      responses:
+        "200":
+          description: Resultado da análise
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary: { type: string }
+                  riskLevel: { type: string, enum: [low, high] }
+                  recommendation: { type: string, enum: [approve, request_changes] }
+                  findings:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type: { type: string }
+                        severity: { type: string, enum: [error, warning, info] }
+                        message: { type: string }
+                        suggestion: { type: string }
+  /detect-drift:
+    post:
+      operationId: detectDrift
+      summary: Detecta drift entre o Terraform e a infraestrutura real
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                terraformDir: { type: string, description: Diretório do Terraform }
+                environment: { type: string, description: staging ou production }
+              required: [terraformDir]
+      responses:
+        "200":
+          description: Recursos com drift e passos de correção
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hasDrift: { type: boolean }
+                  driftedResources: { type: array, items: { type: object } }
+                  remediationSteps: { type: array, items: { type: string } }
+  /generate-runbook:
+    post:
+      operationId: generateRunbook
+      summary: Gera um runbook para um cenário de incidente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                scenario: { type: string, description: Descrição do incidente }
+                severity: { type: string, description: low, medium, high ou critical }
+                affectedServices: { type: string, description: Serviços afetados, separados por vírgula }
+              required: [scenario]
+      responses:
+        "200":
+          description: Runbook com passos, comandos, rollback e prevenção
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  title: { type: string }
+                  steps: { type: array, items: { type: object } }
+                  prevention: { type: array, items: { type: string } }

@@ -1,0 +1,21 @@
+name: Conventional Commits
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+jobs:
+  pr-title:
+    name: Título do PR segue conventional commits
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar título
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if echo "$PR_TITLE" | grep -Eq '^(feat|fix|docs|style|refactor|test|chore|ci)(\(.+\))?: .+'; then
+            echo "OK: $PR_TITLE"
+          else
+            echo "::error::Título fora do padrão: '$PR_TITLE' (use tipo(escopo): descrição)"
+            exit 1
+          fi

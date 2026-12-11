@@ -1,0 +1,5 @@
+# Evidência AWS (Learner Lab, us-east-1) — 10/12/2026 21:38 (horário local)
+ECR: repositório technova-notifications, tags: latest	sha-f6e4abd
+EC2: t3.micro i-0c5eb073b774926cd, imagem puxada do ECR via LabInstanceProfile
+GET /health -> 200 {"status":"healthy","service":"technova-notifications"}
+POST /notifications/send -> 201; GET /notifications/aws-001 -> total 1

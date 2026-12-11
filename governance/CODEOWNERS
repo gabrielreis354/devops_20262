@@ -1,0 +1,14 @@
+# Dono padrão de todo o repositório
+*                          @gabrielreis354
+
+# Infraestrutura
+/terraform/                @gabrielreis354
+/.github/workflows/        @gabrielreis354
+
+# Backend
+/technova-api/             @gabrielreis354
+/technova-notifications/   @gabrielreis354
+
+# Agente DevOps e documentação
+/bedrock-agent/            @gabrielreis354
+/chaos-experiments/        @gabrielreis354
